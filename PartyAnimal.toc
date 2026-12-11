@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: PartyAnimal
+## Notes: Open a roster of your current party.
+## IconTexture: Interface\Icons\INV_Misc_GroupLooking
+## AddonCompartmentFunc: PartyAnimal_OpenRoster
+
+src\Roster.lua
+src\Game.lua
