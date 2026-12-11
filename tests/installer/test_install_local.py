@@ -47,7 +47,7 @@ class LocalInstallTests(unittest.TestCase):
         self.assertEqual(runtime | {"PartyAnimal.toc", MARKER}, paths)
         toc = (target / "PartyAnimal.toc").read_text().splitlines()
         entries = [line.replace("\\", "/") for line in toc if line and not line.startswith("#")]
-        self.assertEqual(["src/Roster.lua", "src/Game.lua"], entries)
+        self.assertEqual(["src/Discovery.lua", "src/Roster.lua", "src/Game.lua"], entries)
         self.assertTrue(all((target / entry).is_file() for entry in entries))
 
         (source / "src/Game.lua").write_bytes(b"-- edited")

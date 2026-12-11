@@ -1,6 +1,6 @@
 # PartyAnimal
 
-PartyAnimal shows your current World of Warcraft Forever party on demand. Open **PartyAnimal** in the addon compartment by the minimap. Close the roster and reopen it to refresh the names.
+Open **PartyAnimal** in the addon compartment by the minimap to see the other members of your World of Warcraft Forever party. Each light starts gray (status unknown) and turns green when that character's addon sends a compatible reply. Close and reopen the roster to refresh the names and start a new check.
 
 ## Install locally
 
@@ -20,14 +20,15 @@ It prints the destination and checkout revision. Edit files in the checkout and 
 
 ### Check in WoW Forever
 
-1. Start the client, enable **PartyAnimal** in the AddOns list, and log in solo. The roster should be closed. Record the installer revision and the output of `/run print(_VERSION, GetBuildInfo())`.
+1. Note the revision printed by the installer. Start the client, enable **PartyAnimal** in the AddOns list, and log in solo. The roster should be closed.
 2. Open **PartyAnimal** from the addon compartment. The panel should say “You are not in a party.”
-3. Close the panel and join a party. It should stay closed. Open it again and compare the names with your party: yours and each other member's should appear once.
-4. After reinstalling an edit, use `/reload` to load the updated Lua and repeat the check.
+3. Close the panel and join a party. It should stay closed. Open it again: each other member should appear once, with no row for you. A member who hasn't replied should have a gray light.
+4. With the same revision loaded on two party members, open only one roster. Check that the other character's light turns green without moving their name or opening their roster. Close the roster, leave the party and reopen it: only the solo message should remain.
+5. After reinstalling an edit, use `/reload` on both clients to load the updated Lua and repeat the check.
 
 ## Run the roster tests
 
-The headless tests exercise the roster's open and close commands with a supplied party. [Read the roster scenarios](docs/acceptance/roster/open.md). Rendering and the party data supplied by the game require a separate in-game check.
+The headless tests exercise [opening and closing the roster](docs/acceptance/roster/open.md) and [discovering a peer](docs/acceptance/roster/discovery.md) between simulated party members. Use the two-client check above to verify message delivery and the rendered light in game.
 
 ### Set up the tools once
 

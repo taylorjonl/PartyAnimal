@@ -1,6 +1,6 @@
--- readParty returns the names of the whole party (including the player), or
+-- readParty returns the names of the whole party (player first), or
 -- an empty list when solo. A nil presentation means the panel is closed.
-local function newRoster(readParty)
+local function newRoster(readParty, discovery)
     local presentation
     local roster = {}
 
@@ -10,10 +10,13 @@ local function newRoster(readParty)
             presentation = { message = "You are not in a party." }
         else
             local names = {}
-            for index, name in ipairs(party) do
-                names[index] = name
+            for index = 2, #party do
+                names[#names + 1] = party[index]
             end
             presentation = { names = names }
+        end
+        if discovery then
+            discovery.start(party)
         end
     end
 
@@ -22,6 +25,13 @@ local function newRoster(readParty)
     end
 
     function roster.presentation()
+        if presentation and presentation.names then
+            local indicators = {}
+            for _, name in ipairs(presentation.names) do
+                indicators[name] = discovery and discovery.hasReply(name) and "Green" or "Gray"
+            end
+            presentation.indicators = indicators
+        end
         return presentation
     end
 

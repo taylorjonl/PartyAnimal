@@ -12,8 +12,8 @@
 
 - Given I am in a party with Rowan
 - When I open the roster
-- Then I see my name and Rowan's name
+- Then I see only Rowan's name
 - When I close the roster and Ash replaces Rowan
 - Then the roster stays closed
 - When I open it again
-- Then I see only my name and Ash's name, once each
+- Then I see only Ash's name

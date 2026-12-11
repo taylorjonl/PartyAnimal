@@ -4,5 +4,6 @@
 ## IconTexture: Interface\Icons\INV_Misc_GroupLooking
 ## AddonCompartmentFunc: PartyAnimal_OpenRoster
 
+src\Discovery.lua
 src\Roster.lua
 src\Game.lua
