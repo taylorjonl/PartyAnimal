@@ -26,11 +26,9 @@ It prints the destination and checkout revision. Edit files in the checkout and 
 4. With the same revision loaded on two party members, open only one roster. Check that the other character's light turns green without moving their name or opening their roster. Close the roster, leave the party and reopen it: only the solo message should remain.
 5. After reinstalling an edit, use `/reload` on both clients to load the updated Lua and repeat the check.
 
-## Run the headless tests
+## Run the roster tests
 
-The tests exercise [opening and closing the roster](tests/acceptance/roster/open_spec.lua) and [discovering a peer](tests/acceptance/roster/discovery_spec.lua) between simulated party members. Use the two-client check above to verify message delivery and the rendered light in game.
-
-The [session scenarios](tests/acceptance/session/lifecycle_spec.lua) also simulate starting a session, joining and leaving. The [session protocol](docs/session-protocol.md) explains how each member learns who is participating. The installer copies the session files with `src/`, but [PartyAnimal.toc](PartyAnimal.toc) does not load them. Sessions are not available in game.
+The headless tests exercise [opening and closing the roster](tests/acceptance/roster/open_spec.lua) and [discovering a peer](tests/acceptance/roster/discovery_spec.lua) between simulated party members. Use the two-client check above to verify message delivery and the rendered light in game.
 
 ### Set up the tools once
 
