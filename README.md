@@ -2,8 +2,6 @@
 
 Open **PartyAnimal** in the addon compartment by the minimap to see the other members of your World of Warcraft Forever party. Each light starts gray (status unknown) and turns green when that character's addon sends a compatible reply. Close and reopen the roster to refresh the names and start a new check.
 
-The [proposed session protocol](docs/session-protocol.md) describes joining, declining and leaving a party session. These actions are not implemented yet.
-
 ## Install locally
 
 From the checkout on the PC or Mac where you play, run this with Python 3.10+ (`python3` on macOS):
@@ -46,7 +44,7 @@ $env:PATH = "$tools/env/bin;$env:PATH"
 luarocks install busted 2.3.0
 ```
 
-**macOS / Linux:** Use a C compiler, `make`, and development headers (including readline on Linux). These are the corresponding shell commands; only Windows has been tested.
+**macOS / Linux:** Use a C compiler, `make`, and development headers (including readline on Linux). The shell setup has been tested on macOS (Apple silicon), but not on Linux.
 
 ```sh
 tools="$HOME/.local/share/PartyAnimal-tools"
