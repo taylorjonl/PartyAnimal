@@ -28,7 +28,7 @@ It prints the destination and checkout revision. Edit files in the checkout and 
 
 ## Run the roster tests
 
-The headless tests exercise [opening and closing the roster](docs/acceptance/roster/open.md) and [discovering a peer](docs/acceptance/roster/discovery.md) between simulated party members. Use the two-client check above to verify message delivery and the rendered light in game.
+The headless tests exercise [opening and closing the roster](tests/acceptance/roster/open_spec.lua) and [discovering a peer](tests/acceptance/roster/discovery_spec.lua) between simulated party members. Use the two-client check above to verify message delivery and the rendered light in game.
 
 ### Set up the tools once
 
@@ -44,7 +44,7 @@ $env:PATH = "$tools/env/bin;$env:PATH"
 luarocks install busted 2.3.0
 ```
 
-**macOS / Linux:** Use a C compiler, `make`, and development headers (including readline on Linux). These are the corresponding shell commands; only Windows has been tested.
+**macOS / Linux:** Use a C compiler, `make`, and development headers (including readline on Linux). The shell setup has been tested on macOS (Apple silicon), but not on Linux.
 
 ```sh
 tools="$HOME/.local/share/PartyAnimal-tools"
@@ -56,24 +56,18 @@ luarocks install busted 2.3.0
 
 ### Verify from the checkout root
 
-In a new shell, add the same `env/bin` to PATH again. Use `python3` below if that is your Python command. CI can run the same setup and then this single verification command; it checks the scenario pages, tests the installer in temporary directories, and runs all Lua specs, returning nonzero on failure.
+In a new shell, add the same `env/bin` to PATH again. Use `python3` below if that is your Python command. CI can run the same setup and then this single verification command; it validates the acceptance scenario descriptions, tests the installer in temporary directories, and runs all Lua specs, returning nonzero on failure.
 
 ```sh
 python scripts/verify.py
 ```
 
-To run one acceptance scenario, copy the heading from its page into Busted's name filter. The anchors match the whole title (escape any Lua pattern punctuation with `%`).
+To run one acceptance scenario, copy the title after `-- Scenario:` in the Lua spec into Busted's name filter. The anchors match the whole title (escape any Lua pattern punctuation with `%`).
 
 ```sh
 busted --output=plainTerminal --filter="^Reopen the roster after a party change$" tests/acceptance
 ```
 
-### Update scenario pages
+### Write an acceptance scenario
 
-Write each acceptance scenario as a top-level `it("Title", function()` in a feature spec, with a matching `-- Scenario: Title` and Given/When/Then comments immediately above it. Titles are unique across the acceptance suite. Edit descriptions in the spec, then regenerate and commit the pages alongside it:
-
-```sh
-python scripts/verify.py --generate
-```
-
-`docs/acceptance/` is reserved for generated Markdown. Regeneration updates changed pages and removes pages whose spec was moved or deleted. Normal verification only reports these differences.
+In `tests/acceptance/`, group related scenarios in a `*_spec.lua` file. Write each scenario as a top-level `it("Title", function()` with a matching `-- Scenario: Title` and Given/When/Then comments immediately above it. Keep titles unique across the acceptance suite.
